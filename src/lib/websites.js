@@ -1,17 +1,10 @@
-import { apiFetch } from "./api"
+import { readJson } from "./api"
 import { formatWib } from "./datetime"
 
 // Shared by the Dashboard, Analytics and Reports pages, which all count websites now that
 // the product is the website builder. Everything comes from existing admin routes.
 
-export async function readJson(path) {
-  const response = await apiFetch(path)
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok || data?.ok === false) {
-    throw new Error(data?.message || data?.error || "Request failed.")
-  }
-  return data
-}
+export { readJson }
 
 export const listOf = (data, key) => (Array.isArray(data?.[key]) ? data[key] : [])
 

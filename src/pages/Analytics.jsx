@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { BarChart3, CircleAlert, Globe, Hammer, Layers, RotateCw, Sparkles, Users as UsersIcon } from "lucide-react"
 
-import { apiFetch } from "../lib/api"
+import { DAY_MS, dayKey, readJson, startOfDay, words } from "../lib/websites"
 import { Badge } from "../components/ui/badge.jsx"
 import { Button } from "../components/ui/button.jsx"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card.jsx"
@@ -15,27 +15,8 @@ import { EmptyState, ErrorState, LoadingRows, Page, PageHeader, StatCard } from 
 // Analytics: how many websites people make, publish and keep, built from the same
 // admin data as the Websites and Logs pages (no new backend route).
 
-const DAY_MS = 24 * 60 * 60 * 1000
 const LOCALE = "en-GB"
 const TOP_OWNERS = 8
-
-async function readJson(path) {
-  const response = await apiFetch(path)
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok || data?.ok === false) {
-    throw new Error(data?.message || data?.error || "Request failed.")
-  }
-  return data
-}
-
-const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate())
-const dayKey = (date) => startOfDay(date).getTime()
-
-// Plain words for the stored keys ("tech-precise" becomes "Tech precise").
-const words = (value) => {
-  const text = String(value || "").replace(/[-_]+/g, " ").trim()
-  return text ? text.charAt(0).toUpperCase() + text.slice(1) : "Not set"
-}
 
 function countBy(items, pick) {
   const counts = new Map()
