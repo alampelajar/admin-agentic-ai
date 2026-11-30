@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { ImageOff, Loader2, RotateCw, Wallet } from "lucide-react"
 
-import { apiFetch } from "../lib/api"
+import { apiFetch, readJson, jsonBody } from "../lib/api"
 import { formatWib } from "../lib/datetime"
 import { Badge } from "../components/ui/badge.jsx"
 import { Button } from "../components/ui/button.jsx"
@@ -27,21 +27,6 @@ const FILTERS = [
   { key: "rejected", label: "Rejected" },
   { key: "all", label: "All" },
 ]
-
-async function readJson(path, options) {
-  const response = await apiFetch(path, options)
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok || data?.ok === false) {
-    throw new Error(data?.message || data?.error || "Request failed.")
-  }
-  return data
-}
-
-const jsonBody = (method, body) => ({
-  method,
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(body),
-})
 
 const rupiah = (value) =>
   new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value || 0)

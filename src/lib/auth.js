@@ -74,11 +74,11 @@ function decodeJwtPayload(token) {
 }
 
 // Only used to route the page; the server decides what an admin may actually do.
-export function isAdminToken(token) {
+function isAdminToken(token) {
   return decodeJwtPayload(token || "")?.role === "admin"
 }
 
-export function isTokenExpired(token) {
+function isTokenExpired(token) {
   if (!token) return true
   const payload = decodeJwtPayload(token)
   if (!payload?.exp) return true

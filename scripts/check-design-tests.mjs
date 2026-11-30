@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { checkSource } from './check-design.mjs'
 
-function rules(source, file = 'src/Pages/Demo.jsx') {
+function rules(source, file = 'src/pages/Demo.jsx') {
   const problems = []
   checkSource(file, source, 'all', {}, problems)
   return problems.map((p) => p.rule)

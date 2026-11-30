@@ -103,3 +103,20 @@ export async function apiFetch(
 
   return response
 }
+
+// readJson calls the API and returns its JSON, or throws the server's message.
+export async function readJson(path, options) {
+  const response = await apiFetch(path, options)
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok || data?.ok === false) {
+    throw new Error(data?.message || data?.error || "Request failed.")
+  }
+  return data
+}
+
+// jsonBody is the request options for sending JSON with the given method.
+export const jsonBody = (method, body) => ({
+  method,
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+})

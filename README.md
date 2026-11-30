@@ -1,80 +1,82 @@
-# Agentic AI — Admin Dashboard
+# THIS MY WEBSITE — Konsol Admin
 
-Frontend dashboard untuk administrator platform Agentic AI. Aplikasi ini menggunakan React dan Vite, dengan tampilan bergaya shadcn/ui serta komponen UI lokal.
+Konsol untuk admin aplikasi **membuat website dengan AI**. Admin memantau dan mengelola
+pengguna, website, kredit, model AI, dan laporan.
+
+| Repositori | Isi |
+| --- | --- |
+| `agentic-ai-fe` | Aplikasi pengguna |
+| `agentic-ai-be` | API dan pekerja AI; semua data admin datang dari route `/api/admin/...` |
+| `admin-agentic-ai` (ini) | Konsol admin |
+
+Rencana produk ada di `WEBSITE-BUILDER.md` di repositori frontend. Aturan tampilan ada di
+[`DESIGN.md`](DESIGN.md).
+
+## Halaman
+
+| Menu | Isi |
+| --- | --- |
+| Dashboard, Analytics, Reports | Ringkasan dan angka website yang dibuat dan terbit |
+| Websites | Semua website: terbitkan, ganti nama atau alamat, matikan, hapus, tampilkan di galeri; pembuatan yang sedang berjalan |
+| Users | Pengguna: peran, premium, kredit, promo, tangguhkan, pulihkan |
+| Top-ups | Permintaan top-up kredit (setujui atau tolak), harga dan rekening, pemakaian per bulan |
+| Ticket | Saran dan laporan dari pengguna |
+| Agents, Models | Peran AI dan model AI sistem |
+| Logs | Website dibuat, terbit, dihapus, dan percobaan website terlarang |
+| Settings | Mode pemeliharaan, pengaturan konsol, dan informasi sistem |
 
 ## Teknologi
 
-- React 19
-- Vite 8
-- Tailwind CSS 4
-- Komponen UI lokal dengan pola desain shadcn/ui
-- React Router
-- Recharts untuk visualisasi data
+- React 19 dan Vite 8 (JavaScript)
+- Tailwind CSS 4 dengan komponen lokal bergaya shadcn/ui (`src/components/ui`)
+- React Router, Recharts untuk grafik
+- Oxlint untuk pemeriksaan kode
 
-## Fitur utama
+## Susunan folder
 
-- Login administrator
-- Dashboard administrasi
-- Halaman pengelolaan model AI sistem/global
-- Pengaturan relasi model dengan Agent yang dipilih
-- Status model dan aksi pengelolaan model
-- Refresh sesi autentikasi saat didukung backend
+```
+src/
+  main.jsx            Titik awal
+  App.jsx             Daftar halaman (route) dan kerangka: sidebar, header
+  pages/              Satu file per halaman (Dashboard.jsx, Users.jsx, Websites.jsx, ...)
+  components/
+    ui/               Komponen dasar (Button, Dialog, Table, ...)
+    layout/           Sidebar, header, logo, pencarian, keluar
+    page.jsx          Bagian halaman bersama: judul, kartu angka, keadaan kosong/galat/memuat
+    dialogs.jsx       Dialog bersama
+    active-runs.jsx   Daftar pembuatan website yang sedang berjalan
+  lib/
+    api.js            apiFetch (dengan token dan perpanjangan sesi), readJson, jsonBody
+    auth.js           Token admin dan sesi
+    config.js         Alamat backend (VITE_API_URL)
+    websites.js       Fungsi bersama untuk angka website (per hari, status, kata)
+    datetime.js, theme.js, utils.js
+  hooks/              Hook umum
+scripts/              Pemeriksa aturan desain (check-design.mjs) dan pengujiannya
+```
 
-## Persyaratan
+Panggilan ke backend selalu lewat `lib/api.js`; halaman memakai `readJson` untuk membaca
+dan `jsonBody` untuk mengirim data.
 
-- Node.js versi yang kompatibel dengan Vite 8
-- npm
-- Backend Agentic AI berjalan dan endpoint admin tersedia
-- Akun administrator yang valid pada backend
+## Menjalankan
 
-## Instalasi dan menjalankan
+Butuh Node.js, npm, dan backend `agentic-ai-be` yang berjalan dengan akun admin.
 
-1. Clone repo:
+```bash
+npm install
+cp .env.example .env      # Windows PowerShell: Copy-Item .env.example .env
+npm run dev
+```
 
-   ```bash
-   git clone https://github.com/alampelajar/admin-agentic-ai.git
-   cd admin-agentic-ai
-   ```
+`VITE_API_URL` adalah alamat backend tanpa `/api` (bawaan `http://localhost:8081`).
+Backend harus mengizinkan alamat konsol ini lewat pengaturan CORS-nya.
 
-2. Pasang dependency:
-
-   ```bash
-   npm install
-   ```
-
-3. Buat file `.env` di root repo dan atur alamat backend:
-
-   ```env
-   VITE_API_URL=http://localhost:8080
-   ```
-
-   `VITE_API_URL` harus menunjuk ke root backend, bukan ke path `/api`. Secara default aplikasi menggunakan `http://localhost:8080`.
-
-4. Jalankan aplikasi:
-
-   ```bash
-   npm run dev
-   ```
-
-   Buka URL lokal yang diberikan Vite di terminal (biasanya `http://localhost:5173`).
-
-## Perintah yang tersedia
+## Perintah
 
 | Perintah | Kegunaan |
 | --- | --- |
-| `npm run dev` | Menjalankan server pengembangan |
-| `npm run build` | Membuat build produksi |
-| `npm run preview` | Meninjau build produksi secara lokal |
-| `npm run lint` | Menjalankan Oxlint |
-
-## Integrasi backend
-
-Dashboard menggunakan endpoint admin pada backend Agentic AI. Pastikan backend sedang berjalan, URL `VITE_API_URL` benar, dan konfigurasi CORS backend mengizinkan origin dashboard.
-
-Login memerlukan akun administrator yang valid. README ini tidak menyertakan kredensial default; gunakan akun yang sudah disiapkan secara aman di lingkungan backend.
-
-## Kontribusi
-
-1. Buat branch baru untuk perubahan.
-2. Jalankan `npm run lint` dan `npm run build`.
-3. Ajukan pull request dengan ringkasan perubahan dan hasil pengujian.
+| `npm run dev` | Server pengembangan |
+| `npm run build` | Build produksi ke `dist/` |
+| `npm run lint` | Oxlint |
+| `npm run design:check` | Cek aturan `DESIGN.md` pada perubahan |
+| `npm run design:test` | Uji pemeriksa desain |

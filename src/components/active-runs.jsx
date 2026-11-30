@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react"
 
-import { apiFetch } from "../lib/api"
+import { readJson } from "../lib/api"
 import { formatWib } from "../lib/datetime"
 import { Hammer } from "lucide-react"
 import { Badge } from "./ui/badge.jsx"
@@ -10,15 +10,6 @@ import { EmptyState, ErrorState, StatusDot } from "./page.jsx"
 
 // How often the list of builds in progress is refreshed while the page is visible.
 const ACTIVE_REFRESH_MS = 5000
-
-async function readJson(path, options) {
-  const response = await apiFetch(path, options)
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok || data?.ok === false) {
-    throw new Error(data?.message || data?.error || "Request failed.")
-  }
-  return data
-}
 
 function Owner({ user }) {
   if (!user) return <span className="text-muted-foreground">Deleted user</span>

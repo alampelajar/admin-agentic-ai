@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useId, useMemo, useState } from "react"
 import { Check, Globe, Loader2, Plus, RotateCw } from "lucide-react"
 
-import { apiFetch } from "../lib/api"
+import { readJson, jsonBody } from "../lib/api"
 import { formatWib } from "../lib/datetime"
-import { ActiveRuns } from "../components/ActiveRuns.jsx"
+import { ActiveRuns } from "../components/active-runs.jsx"
 import { Badge } from "../components/ui/badge.jsx"
 import { Button } from "../components/ui/button.jsx"
 import { Card, CardContent } from "../components/ui/card.jsx"
@@ -23,21 +23,6 @@ const SITE_STATUS = {
 }
 
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{1,38})[a-z0-9]$/
-
-async function readJson(path, options) {
-  const response = await apiFetch(path, options)
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok || data?.ok === false) {
-    throw new Error(data?.message || data?.error || "Request failed.")
-  }
-  return data
-}
-
-const jsonBody = (method, body) => ({
-  method,
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(body),
-})
 
 const shortUrl = (url) => String(url || "").replace(/^https?:\/\//, "").replace(/\/$/, "")
 
