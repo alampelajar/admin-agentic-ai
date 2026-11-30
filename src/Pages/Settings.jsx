@@ -225,17 +225,14 @@ function Settings() {
       const [
         usersResponse,
         agentsResponse,
-        tasksResponse,
       ] = await Promise.all([
         apiFetch("/api/admin/users"),
         apiFetch("/api/admin/agent-catalog"),
-        apiFetch("/api/admin/tasks"),
       ])
 
       const [
         usersData,
         agentsData,
-        tasksData,
       ] = await Promise.all([
         usersResponse
           .json()
@@ -244,16 +241,11 @@ function Settings() {
         agentsResponse
           .json()
           .catch(() => ({})),
-
-        tasksResponse
-          .json()
-          .catch(() => ({})),
       ])
 
       if (
         !usersResponse.ok ||
-        !agentsResponse.ok ||
-        !tasksResponse.ok
+        !agentsResponse.ok
       ) {
         throw new Error(
           "Gagal mengambil informasi sistem."
@@ -279,7 +271,6 @@ function Settings() {
       }))
 
       void usersData
-      void tasksData
     } catch (error) {
       console.error(
         "Gagal mengambil system information:",
