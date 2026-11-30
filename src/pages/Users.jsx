@@ -14,7 +14,6 @@ import { Input } from "../components/ui/input.jsx"
 import { Label } from "../components/ui/label.jsx"
 import { NativeSelect, NativeSelectOption } from "../components/ui/native-select.jsx"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select.jsx"
-import { Separator } from "../components/ui/separator.jsx"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../components/ui/table.jsx"
 import { EmptyState, ErrorState, LoadingRows, Page, PageHeader, StatusDot } from "../components/page.jsx"
 import { FormDialog, RowMenu } from "../components/dialogs.jsx"
@@ -50,14 +49,6 @@ const normalizeUser = (user) => {
     // the person is shown.
     suspendedAt: user.suspended_at || null,
     suspendReason: user.suspend_reason || "",
-    agents: Array.isArray(user.agents)
-      ? user.agents.map((agent) => ({
-          id: agent.id,
-          name: agent.name || "Unnamed Agent",
-          slug: agent.slug || "-",
-          taskCount: agent.task_count ?? 0,
-        }))
-      : [],
     lastActive: user.updated_at
       ? formatWib(user.updated_at)
       : "-",
@@ -813,7 +804,6 @@ function Users() {
                 <TableHead>Plan</TableHead>
                 <TableHead>Credits</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Agents</TableHead>
                 <TableHead>Last active</TableHead>
                 <TableHead className="w-12 pr-4">
                   <span className="sr-only">Actions</span>
@@ -885,16 +875,6 @@ function Users() {
                       <p className="mt-1 text-xs text-muted-foreground" title="If this person deletes the account again, it is removed at once.">
                         Restored once
                       </p>
-                    )}
-                  </TableCell>
-                  <TableCell className="max-w-36 text-muted-foreground">
-                    {user.agents.length === 0 ? (
-                      "–"
-                    ) : (
-                      <span className="block truncate" title={user.agents.map((agent) => `${agent.name} · ${agent.taskCount} tasks`).join("\n")}>
-                        {user.agents.slice(0, 3).map((agent) => agent.name).join(", ")}
-                        {user.agents.length > 3 && ` +${user.agents.length - 3}`}
-                      </span>
                     )}
                   </TableCell>
                   <TableCell className="text-muted-foreground">{user.lastActive}</TableCell>
@@ -1038,23 +1018,6 @@ function Users() {
             <dd className="text-right">{selectedUser.promoEligible ? "Yes" : `No: ${selectedUser.promoNote || "taken by an admin"}`}</dd>
           </dl>
 
-          <Separator />
-          <h3 className="text-sm font-semibold">Agents ({selectedUser.agents.length})</h3>
-          {selectedUser.agents.length === 0 ? (
-            <p className="text-sm text-muted-foreground">This user has not used any agent yet.</p>
-          ) : (
-            <ul className="divide-y">
-              {selectedUser.agents.map((agent) => (
-                <li key={agent.id} className="flex items-center justify-between gap-4 py-2 text-sm">
-                  <span className="min-w-0">
-                    <span className="block truncate font-medium">{agent.name}</span>
-                    <span className="block truncate text-muted-foreground">{agent.slug}</span>
-                  </span>
-                  <span className="shrink-0 tabular-nums text-muted-foreground">{agent.taskCount} tasks</span>
-                </li>
-              ))}
-            </ul>
-          )}
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setSelectedUser(null)}>
