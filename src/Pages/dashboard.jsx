@@ -14,6 +14,7 @@ import {
   readJson,
   reduceMotion,
   relativeTime,
+  startOfDay,
 } from "../lib/websites"
 import { Badge } from "../components/ui/badge.jsx"
 import { Button } from "../components/ui/button.jsx"
@@ -58,7 +59,8 @@ function Dashboard() {
     load()
   }, [load])
 
-  const weekAgo = Date.now() - 7 * DAY_MS
+  // The same 7 days as the chart: today and the 6 days before it, from midnight.
+  const weekAgo = startOfDay(new Date()).getTime() - 6 * DAY_MS
   const live = sites.filter((site) => site.published).length
   const madeThisWeek = sites.filter((site) => new Date(site.created_at).getTime() >= weekAgo).length
   const newUsers = users.filter((user) => parseDate(user.created_at).getTime() >= weekAgo).length
